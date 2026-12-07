@@ -1,0 +1,3 @@
+equipment_id,event_start,event_end,anomalous_readings,peak_vibration_mm_s,peak_temperature_c,limit_breach
+EQ-001,2026-12-02 06:45:00,2026-12-02 10:54:00,110,7.607,109.472,True
+EQ-008,2026-12-03 14:34:00,2026-12-03 17:58:00,114,8.401,107.47,True

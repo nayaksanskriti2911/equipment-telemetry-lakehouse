@@ -1,0 +1,65 @@
+# Databricks Asset Bundle: deploys the pipeline as a scheduled Databricks Workflow (Jobs).
+#   databricks bundle validate
+#   databricks bundle deploy          # creates/updates the job in your workspace
+#   databricks bundle run equipment_telemetry_daily
+# No cluster is specified, so tasks run on serverless compute (works on Databricks Free Edition).
+
+bundle:
+  name: equipment-telemetry-lakehouse
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: workspace
+  schema:
+    description: Schema for all pipeline tables
+    default: telemetry
+
+resources:
+  jobs:
+    equipment_telemetry_daily:
+      name: equipment-telemetry-daily
+      max_concurrent_runs: 1               # never two overlapping runs
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"   # 02:00 every day
+        timezone_id: Asia/Kolkata
+        pause_status: PAUSED                    # unpause when you are ready
+      parameters:                               # passed to every notebook's widgets
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+        - name: since_ts
+          default: "{{job.start_time.iso_datetime}}"
+        - name: run_date
+          default: "{{job.start_time.iso_date}}"
+      tasks:
+        - task_key: dim_equipment_scd2
+          notebook_task:
+            notebook_path: ./databricks/notebooks/01_dim_equipment_scd2.py
+        - task_key: bronze_ingest
+          depends_on: [{ task_key: dim_equipment_scd2 }]
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ./databricks/notebooks/02_bronze_ingest.py
+        - task_key: silver_validate_merge
+          depends_on: [{ task_key: bronze_ingest }]
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ./databricks/notebooks/03_silver_validate_merge.py
+        - task_key: dq_gate
+          depends_on: [{ task_key: silver_validate_merge }]
+          notebook_task:
+            notebook_path: ./databricks/notebooks/04_dq_gate.py
+        - task_key: gold_metrics_anomalies
+          depends_on: [{ task_key: dq_gate }]
+          max_retries: 1
+          notebook_task:
+            notebook_path: ./databricks/notebooks/05_gold_metrics_anomalies.py
+
+targets:
+  dev:
+    mode: development
+    default: true

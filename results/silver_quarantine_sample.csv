@@ -1,0 +1,16 @@
+equipment_id,site_id,event_ts,vibration_mm_s,rpm,flow_m3h,_source_file,_batch_id,temperature_c,pressure_bar,dq_reasons
+EQ-001,SITE_PERMIAN,2026-12-01 00:02:00,-1.0,3509.2,114.36,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,96.139,174.018,out_of_range_vibration_mm_s
+EQ-001,SITE_PERMIAN,2026-12-01 00:10:00,999.0,3496.9,110.07,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,96.372,187.348,out_of_range_vibration_mm_s
+EQ-003,SITE_PERMIAN,2026-12-01 00:43:00,4.014,11925.5,1522.95,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,541.95,,missing_pressure_bar
+EQ-005,SITE_NORTH_SEA,2026-12-01 00:32:00,-1.0,3494.5,113.18,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,94.59,183.07,out_of_range_vibration_mm_s
+EQ-999,SITE_NORTH_SEA,2026-12-01 00:05:00,2.335,3525.9,118.12,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,95.08,173.65,unknown_equipment
+EQ-999,SITE_PERMIAN,2026-12-01 00:46:00,3.92,11989.6,1479.96,arrival_date=2026-12-01/hour=00/part-0000.jsonl,1,536.833,18.361,unknown_equipment
+EQ-003,SITE_PERMIAN,2026-12-01 01:26:00,-1.0,11909.5,1485.67,arrival_date=2026-12-01/hour=01/part-0000.jsonl,1,540.278,17.573,out_of_range_vibration_mm_s
+EQ-005,SITE_NORTH_SEA,2026-12-01 01:37:00,2.988,3505.9,122.81,arrival_date=2026-12-01/hour=01/part-0000.jsonl,1,92.9,,missing_pressure_bar
+EQ-005,SITE_NORTH_SEA,2026-12-01 01:59:00,999.0,3550.0,124.92,arrival_date=2026-12-01/hour=01/part-0000.jsonl,1,93.65,182.71,out_of_range_vibration_mm_s
+EQ-010,SITE_ABU_DHABI,2026-12-01 01:50:00,3.433,9018.5,906.57,arrival_date=2026-12-01/hour=01/part-0000.jsonl,1,78.84,,missing_pressure_bar
+EQ-999,SITE_NORTH_SEA,2026-12-01 01:06:00,3.652,12029.2,1515.17,arrival_date=2026-12-01/hour=01/part-0000.jsonl,1,539.35,17.94,unknown_equipment
+EQ-002,SITE_PERMIAN,2026-12-01 02:06:00,3.575,9037.6,910.0,arrival_date=2026-12-01/hour=02/part-0000.jsonl,1,80.606,,missing_pressure_bar
+EQ-011,SITE_ABU_DHABI,2026-12-01 02:36:00,4.186,12104.6,1534.17,arrival_date=2026-12-01/hour=02/part-0000.jsonl,1,547.83,,missing_pressure_bar
+EQ-999,SITE_ABU_DHABI,2026-12-01 02:11:00,2.883,3509.5,125.55,arrival_date=2026-12-01/hour=02/part-0000.jsonl,1,94.92,175.77,unknown_equipment
+EQ-999,SITE_NORTH_SEA,2026-12-01 04:27:00,2.772,3571.2,115.38,arrival_date=2026-12-01/hour=04/part-0000.jsonl,1,96.97,180.28,unknown_equipment

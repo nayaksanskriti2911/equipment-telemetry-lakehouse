@@ -1,0 +1,51 @@
+{
+  "generation": {
+    "generated_readings": 51840,
+    "null_pressure": 207,
+    "out_of_range": 103,
+    "duplicates": 155,
+    "late_arrivals": 518,
+    "unknown_equipment": 50,
+    "corrupt_lines": 10,
+    "landing_files": 75
+  },
+  "base_load": {
+    "effective_date": "2026-12-01",
+    "new_files": 75,
+    "batch_id": 1,
+    "records_received": 52055,
+    "corrupt_lines": 10,
+    "quarantined_rows": 360,
+    "quarantine_reasons": {
+      "missing_pressure_bar": 207,
+      "out_of_range_vibration_mm_s": 103,
+      "unknown_equipment": 50
+    },
+    "duplicates_removed": 155,
+    "valid_rows": 51530,
+    "quarantine_rate": 0.0071,
+    "silver_total_rows": 51530,
+    "anomaly_events_total": 2,
+    "status": "SUCCESS"
+  },
+  "rerun_without_new_data": {
+    "effective_date": "2026-12-01",
+    "new_files": 0,
+    "status": "NO_NEW_DATA"
+  },
+  "scd2_snapshot_v2": {
+    "effective_date": "2026-12-03",
+    "new_files": 0,
+    "status": "NO_NEW_DATA"
+  },
+  "anomaly_detection": {
+    "episodes": 2,
+    "episodes_detected": 2,
+    "minutes_from_episode_start_to_first_alert": [
+      45,
+      34
+    ],
+    "events_total": 2,
+    "events_outside_episodes": 0
+  }
+}

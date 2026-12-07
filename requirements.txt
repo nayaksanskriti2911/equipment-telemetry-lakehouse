@@ -1,0 +1,7 @@
+# Local pipeline and tests
+pandas>=2.0
+numpy>=1.24
+pytest>=7.0
+matplotlib>=3.7
+# Databricks runtimes already include pyspark and delta-spark; Airflow DAGs need
+# apache-airflow and apache-airflow-providers-databricks in your Airflow environment.
